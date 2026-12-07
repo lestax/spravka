@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Карта вилл Пальмы — Районы Дубая</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Roboto:wght@400;500&display=swap">
+<style>
+:root{
+  --sea:#b8dff5; --panel:#fbfaf6; --panel-2:#eff0ea; --ink:#17323e; --ink-2:#55707b; --line:#d5dbd6;
+  --accent:#1d5b76; --on-accent:#fff; --shadow:0 6px 22px rgba(23,50,62,.16);
+  --font-display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --panel:#14242c; --panel-2:#1b2f38; --ink:#e4eef1; --ink-2:#9bb1b9; --line:#2a3e47; --accent:#7cc4de; --on-accent:#0b1c23; --shadow:0 6px 22px rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --panel:#14242c; --panel-2:#1b2f38; --ink:#e4eef1; --ink-2:#9bb1b9; --line:#2a3e47; --accent:#7cc4de; --on-accent:#0b1c23; --shadow:0 6px 22px rgba(0,0,0,.45); color-scheme:dark}
+html,body{height:100%}
+body{background:var(--sea);color:var(--ink);font-family:var(--font-display);overflow:hidden}
+#app{height:100%;display:grid;grid-template-rows:auto 1fr}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:3}
+h1{margin:0;font-size:18px;font-weight:800;white-space:nowrap}
+.sub{font-size:12px;color:var(--ink-2);font-weight:700}
+main{position:relative;overflow:hidden;min-height:0}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--sea);display:block}
+#map.grab{cursor:grabbing}
+/* map typography: sizes stay constant on screen (--u = map units per screen px) */
+/* label sizes live on the groups; numbers are drawn only for the visible part of the map */
+#nums{font-family:Roboto,Arial,sans-serif;font-weight:500;fill:#7d7a76;text-anchor:middle;dominant-baseline:central;transition:opacity .25s}
+#nums .bn{font-weight:400;font-size:.9em;fill:#3f3f3f;stroke:#ebe7e0;stroke-width:.25em;paint-order:stroke;stroke-linejoin:round}
+#sts{font-family:Roboto,Arial,sans-serif;fill:#353535;letter-spacing:.06em;stroke:#fff;paint-order:stroke;stroke-linejoin:round;dominant-baseline:central}
+.main{font-weight:500}
+#st0,#st1{display:none}
+#map.z-st0 #st0{display:inline}
+#map.z-st1 #st1{display:inline}
+.ctrl{position:absolute;z-index:2;top:12px;left:max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.zoom{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.zoom button{width:40px;height:38px;border:0;background:transparent;color:var(--ink);font:700 20px var(--font-display);cursor:pointer;display:grid;place-items:center}
+.zoom button+button{border-top:1px solid var(--line)}
+.zoom button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.attr{position:absolute;z-index:2;right:max(8px,env(safe-area-inset-right,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));font:11px Roboto,Arial,sans-serif;color:#3d5560;background:rgba(255,255,255,.8);padding:2px 6px;border-radius:5px}
+.hint{position:absolute;z-index:2;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--panel);font-size:12.5px;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:opacity .5s;pointer-events:none}
+.hint.gone{opacity:0}
+@media (max-width:560px){.sub{display:none}}
+.back{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel-2);border-radius:8px;padding:6px 11px;font-weight:700;font-size:13px;white-space:nowrap}
+.back:hover{border-color:var(--accent)}
+</style>
+
+<div id="app">
+  <header><a class="back" href="../index.html#d03">← Справочник</a><h1>Пальма Джумейра</h1><span class="sub">векторная карта · улицы и номера вилл</span></header>
+  <main>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Векторная карта Пальмы Джумейра"></svg>
+    <div class="ctrl"><div class="zoom">
+      <button id="zin" aria-label="Приблизить">+</button><button id="zout" aria-label="Отдалить">−</button><button id="zfit" aria-label="Вся карта" style="font-size:16px">⤢</button>
+    </div></div>
+    <div class="hint" id="hint">Приблизьте фронд, чтобы увидеть номера вилл</div>
+    <div class="attr">Данные © OpenStreetMap · номера по карте Яндекса</div>
+  </main>
+</div>
+
+<script>
+(async function(){
+const svg=document.getElementById('map'),hint=document.getElementById('hint');
+const D=await (await fetch('palm-vec.json?v=2b010380')).json();
+const [X0,Y0,X1,Y1]=D.bounds;
+const C={sea:'#b8dff5',land:'#fcfcf7',beach:'#faf0cf',green:'#d6ecc6',pool:'#b8dff5',side:'#d6d2cb',roof:'#e9e5df',roofLine:'#dbd6ce',
+  rCase:'#d9d9d6',rFill:'#ffffff',yCase:'#ebc66c',yFill:'#ffe9a3',mono:'#b9b9c4'};
+const J=a=>a.join('');
+const line=(d,c,w)=>d?`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+const R=D.roads;
+const cls=[['v',4.2,3],['r',8.4,6.6],['t',10.5,8.6],['s',12.5,10.4],['p',14,12],['m',15,13]];
+const roadFill=k=>(k==='s'||k==='p'||k==='m')?[C.yCase,C.yFill]:[C.rCase,C.rFill];
+let roads='';for(const [k,cw] of cls)roads+=line(J(R[k]||[]),roadFill(k)[0],cw);for(const [k,,fw] of cls)roads+=line(J(R[k]||[]),roadFill(k)[1],fw);
+const BL=J(D.blds);
+/* the map's buildings have a short extrusion: base/sides darker, roof lifted 3 px */
+const bld=[0,.75,1.5,2.25].map(o=>`<path d="${BL}" transform="translate(0 ${-o})" fill="${C.side}"/>`).join('')+`<path d="${BL}" transform="translate(0 -3)" fill="${C.roof}" stroke="${C.roofLine}" stroke-width=".6"/>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let defs='',st0='',st1='';
+D.streets.forEach((s,i)=>{defs+=`<path id="s${i}" d="${s.d}"/>`;const main=/Palm Jumeirah Rd|Crescent Rd/.test(s.t);
+  const t=`<text${main?' class="main"':''}><textPath href="#s${i}" startOffset="50%" text-anchor="middle">${esc(s.t)}</textPath></text>`;if(s.l===0)st0+=t;else st1+=t});
+/* numbers: a grid index so only the visible ones are put into the page */
+const CELL=400,grid=new Map();
+D.nums.forEach((n,i)=>{const k=Math.floor(n[0]/CELL)+','+Math.floor(n[1]/CELL);let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(i)});
+/* a named building gets two lines: its number, and its name under it */
+const numHTML=D.nums.map(([x,y,a,t,nm])=>nm
+  ?`<text transform="translate(${x} ${y-1.5}) rotate(${a})"><tspan x="0" dy="-.6em">${esc(t)}</tspan><tspan class="bn" x="0" dy="1.25em">${esc(nm)}</tspan></text>`
+  :`<text transform="translate(${x} ${y-1.5}) rotate(${a})">${esc(t)}</text>`);
+svg.innerHTML=`<defs>${defs}</defs>
+<rect x="-2e4" y="-2e4" width="5e4" height="5e4" fill="${C.sea}"/>
+<path d="${J(D.land)}" fill="${C.land}"/>
+<path d="${J(D.beach)}" fill="${C.beach}"/>
+<path d="${J(D.green)}" fill="${C.green}"/>
+<path d="${J(D.pool)}" fill="${C.pool}"/>
+${roads}
+${line(J(D.mono),C.mono,3)}
+${bld}
+<g id="nums"></g><g id="sts"><g id="st0">${st0}</g><g id="st1">${st1}</g></g>`;
+const gNums=document.getElementById('nums'),gSts=document.getElementById('sts');
+/* show numbers from this zoom on (about where neighbouring villas stop touching on screen) */
+const NUM_K=.42;
+let shownKey='',labT=0,lastLab=0;
+function labels(){lastLab=performance.now();const b=box(),w=b.width/v.k,h=b.height/v.k,x0=v.cx-w/2,y0=v.cy-h/2;
+  /* screen size: 10 px when they appear, ~13 px at map scale, growing gently after */
+  gNums.setAttribute('font-size',(Math.max(10,13*Math.pow(v.k,.42))/v.k).toFixed(3));
+  const sf=Math.max(10,11.5*Math.pow(v.k,.18))/v.k;gSts.setAttribute('font-size',sf.toFixed(3));gSts.setAttribute('stroke-width',(sf*.26).toFixed(3));
+  if(v.k<NUM_K){if(shownKey){gNums.innerHTML='';shownKey=''}return}
+  const m=Math.max(w,h)*.25,c0=Math.floor((x0-m)/CELL),c1=Math.floor((x0+w+m)/CELL),r0=Math.floor((y0-m)/CELL),r1=Math.floor((y0+h+m)/CELL);
+  const key=c0+','+c1+','+r0+','+r1;if(key===shownKey)return;shownKey=key;
+  let s='';for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){const a=grid.get(cx+','+cy);if(a)for(const i of a)s+=numHTML[i]}
+  gNums.innerHTML=s}
+/* during a gesture labels refresh at most ~8 times a second, and once more when it stops */
+function scheduleLabels(){clearTimeout(labT);if(performance.now()-lastLab>120)labels();labT=setTimeout(labels,90)}
+
+/* view */
+let v={cx:(X0+X1)/2,cy:(Y0+Y1)/2,k:.1},fitK=.1;
+const box=()=>svg.getBoundingClientRect();
+const fitView=()=>{const b=box();fitK=Math.min(b.width/(X1-X0),b.height/(Y1-Y0))*.97;return {cx:(X0+X1)/2,cy:(Y0+Y1)/2,k:fitK}};
+const maxK=6;
+function clamp(){const b=box();v.k=Math.min(maxK,Math.max(fitK,v.k));const hw=b.width/2/v.k,hh=b.height/2/v.k;
+  v.cx=(X1-X0)<=2*hw?(X0+X1)/2:Math.min(X1-hw,Math.max(X0+hw,v.cx));v.cy=(Y1-Y0)<=2*hh?(Y0+Y1)/2:Math.min(Y1-hh,Math.max(Y0+hh,v.cy))}
+let lastU=0;
+function render(){clamp();const b=box(),w=b.width/v.k,h=b.height/v.k;
+  svg.setAttribute('viewBox',`${v.cx-w/2} ${v.cy-h/2} ${w} ${h}`);
+  svg.classList.toggle('z-st0',v.k>=.16);svg.classList.toggle('z-st1',v.k>=.42);
+  scheduleLabels();
+  document.getElementById('zin').disabled=v.k>=maxK*.999;document.getElementById('zout').disabled=v.k<=fitK*1.001}
+let raf=0;const draw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
+function zoomAt(sx,sy,f){const b=box(),mx=v.cx+(sx-b.width/2)/v.k,my=v.cy+(sy-b.height/2)/v.k;const k=Math.min(maxK,Math.max(fitK,v.k*f));
+  v.cx=mx-(sx-b.width/2)/k;v.cy=my-(sy-b.height/2)/k;v.k=k;draw();bye()}
+let anim=0;function animateTo(t){cancelAnimationFrame(anim);const s={...v},t0=performance.now();
+  const step=n=>{let p=Math.min(1,(n-t0)/380);p=1-Math.pow(1-p,3);v={k:s.k*Math.pow(t.k/s.k,p),cx:s.cx+(t.cx-s.cx)*p,cy:s.cy+(t.cy-s.cy)*p};render();if(p<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+function zoomCenter(f){const k=Math.min(maxK,Math.max(fitK,v.k*f));animateTo({k,cx:v.cx,cy:v.cy});bye()}
+const pts=new Map();let pinch=0,moved=0,lastTap=0;
+svg.addEventListener('pointerdown',e=>{try{svg.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;cancelAnimationFrame(anim);svg.classList.add('grab');
+  if(pts.size===2){const [a,c]=[...pts.values()];pinch=Math.hypot(a.x-c.x,a.y-c.y)}});
+svg.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const b=box();
+  if(pts.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);v.cx-=dx/v.k;v.cy-=dy/v.k;draw()}
+  p.x=e.clientX;p.y=e.clientY;
+  if(pts.size===2&&pinch){const [a,c]=[...pts.values()],d=Math.hypot(a.x-c.x,a.y-c.y);moved+=20;zoomAt((a.x+c.x)/2-b.left,(a.y+c.y)/2-b.top,d/pinch);pinch=d}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size)svg.classList.remove('grab');
+  if(e.type==='pointerup'&&e.pointerType==='touch'&&moved<8){const n=performance.now(),b=box();
+    if(n-lastTap<320){const sx=e.clientX-b.left,sy=e.clientY-b.top,mx=v.cx+(sx-b.width/2)/v.k,my=v.cy+(sy-b.height/2)/v.k,k=Math.min(maxK,v.k*2);animateTo({k,cx:mx-(sx-b.width/2)/k,cy:my-(sy-b.height/2)/k});lastTap=0}else lastTap=n}};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();const b=box();zoomAt(e.clientX-b.left,e.clientY-b.top,Math.exp(-e.deltaY*(e.deltaMode?0.06:(e.ctrlKey?0.01:0.0018))))},{passive:false});
+svg.addEventListener('dblclick',e=>{const b=box(),sx=e.clientX-b.left,sy=e.clientY-b.top,mx=v.cx+(sx-b.width/2)/v.k,my=v.cy+(sy-b.height/2)/v.k,k=Math.min(maxK,v.k*2);animateTo({k,cx:mx-(sx-b.width/2)/k,cy:my-(sy-b.height/2)/k})});
+document.getElementById('zin').onclick=()=>zoomCenter(2);
+document.getElementById('zout').onclick=()=>zoomCenter(.5);
+document.getElementById('zfit').onclick=()=>animateTo(fitView());
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+let gone=false;function bye(){if(gone)return;gone=true;hint.classList.add('gone')}setTimeout(bye,7000);
+window.__view=(cx,cy,k)=>{touched=true;v={cx,cy,k};render()};
+/* refit on resize only while the viewer has not moved the map yet */
+let first=true,touched=false;['pointerdown','wheel'].forEach(t=>svg.addEventListener(t,()=>{touched=true},{passive:true}));
+for(const id of ['zin','zout'])document.getElementById(id).addEventListener('click',()=>{touched=true});
+new ResizeObserver(()=>{const b=box();if(b.width<50)return;const old=fitK;const f=fitView();if((first&&!touched)||v.k<=old*1.02)v=f;first=false;render()}).observe(svg);
+})();
+</script>
+
+</body></html>
